@@ -268,7 +268,7 @@ function openSS(s){if(s.disabled)return;let o=document.getElementById('sso');if(
  o.onclick=e=>{const b=e.target.closest('button');if(e.target===o||(b&&b.dataset.x)){o.remove();return}if(b&&b.dataset.i!==undefined){const v=L[+b.dataset.i].v;s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));o.remove()}};
  setTimeout(()=>{const on=ls.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'center'});if(inp&&all.length>12)inp.focus()},40)}
 document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||t.closest('#sso'))return;
- for(const s of document.querySelectorAll('select:not([data-nss])')){if(s.disabled)continue;const r=s.getBoundingClientRect();if(!r.width||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)continue;e.preventDefault();e.stopPropagation();openSS(s);return}},true);
+ for(const s of document.querySelectorAll('select:not([data-nss])')){if(s.disabled)continue;const r=s.getBoundingClientRect();if(!r.width||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)continue;const lb=s.closest('label');if(!(lb?lb.contains(t):(t===s||s.contains(t)||t===s.parentElement)))continue;e.preventDefault();e.stopPropagation();openSS(s);return}},true);
 document.addEventListener('keydown',e=>{const s=e.target;if(s&&s.matches&&s.matches('select:not([data-nss])')&&['Enter',' ','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();openSS(s)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.getElementById('sso');if(o){e.preventDefault();e.stopPropagation();o.remove()}}},true);
 /* kolom tabel -> kartu di HP: beri label kolom (data-l) dari header */
